@@ -171,12 +171,40 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .hero-logo {
-      width: 180px;
-      max-width: 75%;
-      margin-bottom: 24px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+    .hero-top-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 18px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      background-color: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--green);
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.12);
+      animation: heroFloat 3.5s ease-in-out infinite;
+    }
+
+    .hero-top-title::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    @keyframes heroFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
     }
 
     .hero h1 {
@@ -600,6 +628,11 @@
         padding: 60px 5% 55px;
       }
 
+      .hero-top-title {
+        letter-spacing: 2px;
+        padding: 6px 14px;
+      }
+
       section {
         padding: 55px 5%;
       }
@@ -646,7 +679,7 @@
 
   <!-- Hero Section -->
   <section id="home" class="hero">
-    <img src="assets/logo.jpg" alt="Alejo Mobility" class="hero-logo" />
+    <div class="hero-top-title">Alejo Mobility</div>
     <h1>THE FUTURE RIDES <span>ELECTRIC</span></h1>
     <p>
       Built for everyday riders, smart investors, and modern logistics businesses.
@@ -785,12 +818,12 @@
       </div>
     </div>
 
-    <!-- <div class="info-box">
+    <div class="info-box">
       <h4>Basic Requirements for Buyers</h4>
-      <p>• [e.g., Valid Government-Issued ID]</p>
-      <p>• [e.g., Guarantor details & verification]</p>
-      <p>• [e.g., Proof of address / Utility bill]</p>
-    </div> -->
+      <p>• Valid government-issued ID (such as NIN slip, voter's card, international passport, or driver's license).</p>
+      <p>• Proof of residential address (recent utility bill or tenancy/residence confirmation).</p>
+      <p>• Verifiable guarantor details and agreement to payment terms at our Ikorodu or Ijebu-Ode office.</p>
+    </div>
 
     <div style="text-align:center; margin-top: 35px;">
       <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20apply%20for%20Pay%20Small%20Small." target="_blank" rel="noopener noreferrer" class="btn btn-outline">Apply via WhatsApp</a>
