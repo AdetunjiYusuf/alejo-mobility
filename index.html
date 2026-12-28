@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alejo Mobility | The Future Rides Electric</title>
+  <meta name="description" content="Alejo Mobility - Electric bikes, Pay Small Small installment plans, Investment plans, and full logistics company setup in Ikorodu and Ijebu-Ode." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=2" />
+  <link rel="apple-touch-icon" href="assets/logo.jpg?v=2" />
+
+  <style>
+    :root {
+      --green: #10b981;
+      --green-dark: #059669;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --bg: #080c0a;
+      --surface: #111814;
+      --surface-alt: #0c120f;
+      --border: #1f2e26;
+      --text: #ffffff;
+      --muted: #a3b3aa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header / Responsive Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(8, 12, 10, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1001;
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      color: #d1ddd6;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    /* Hamburger Toggle Button (hidden on desktop) */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 20px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 1001;
+      padding: 0;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 2.5px;
+      background-color: var(--text);
+      border-radius: 2px;
+      transition: all 0.25s ease;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(8.5px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid var(--green);
+    }
+
+    .btn-primary {
+      background-color: var(--green);
+      color: #04110b;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--green-dark);
+      border-color: var(--green-dark);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--green);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--green);
+      color: #04110b;
+    }
+
+    .card-btn {
+      width: 100%;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 6% 70px;
+      text-align: center;
+      background: radial-gradient(circle at top, #123325 0%, var(--bg) 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-logo {
+      width: 180px;
+      max-width: 75%;
+      margin-bottom: 24px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 30px;
+      font-size: 1.05rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* General Sections */
+    section {
+      padding: 70px 6%;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2rem);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .section-title h2 span {
+      color: var(--green);
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--green);
+    }
+
+    /* Hide extra bike cards until "View All Bikes" is clicked */
+    .extra-bike {
+      display: none;
+    }
+
+    .bikes-grid.show-all .extra-bike {
+      display: flex;
+    }
+
+    .view-more-wrap {
+      text-align: center;
+      margin-top: 36px;
+    }
+
+    .bike-img {
+      width: 100%;
+      height: auto;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      background-color: #0b100d;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* Investment Image Cards */
+    .invest-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .invest-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--green);
+    }
+
+    .invest-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background-color: #0b100d;
+      display: block;
+    }
+
+    .invest-action {
+      padding: 16px;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Restructured Logistics Setup Showcase */
+    .logistics-showcase {
+      max-width: 1200px;
+      margin: 0 auto 36px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+    }
+
+    .logistics-media {
+      background-color: #0b100d;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      height: 100%;
+    }
+
+    .logistics-img {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .logistics-summary {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .logistics-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .logistics-summary h3 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+    }
+
+    .logistics-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green);
+      margin: 4px 0;
+    }
+
+    .logistics-summary p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 12px 0;
+      color: var(--green);
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin: 14px 0 20px;
+    }
+
+    .card ul li {
+      margin-bottom: 6px;
+    }
+
+    .card ul li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    /* Info Box for Extra Details */
+    .info-box {
+      max-width: 1200px;
+      margin: 28px auto 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+
+    .info-box h4 {
+      color: var(--green);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    /* Highlight Banner */
+    .alt-bg {
+      background-color: var(--surface-alt);
+    }
+
+    /* Contact / Offices */
+    .office-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: var(--green);
+    }
+
+    .office-card p {
+      margin-bottom: 8px;
+    }
+
+    .office-card a.contact-link {
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 12px 0 16px;
+    }
+
+    .social-links a {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+
+    .social-links a:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #050806;
+      padding: 50px 6% 30px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto 30px;
+    }
+
+    .footer-logo {
+      width: 140px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+    }
+
+    .footer-col h4 {
+      margin-bottom: 12px;
+      font-size: 1rem;
+      color: var(--green);
+    }
+
+    .footer-col p, .footer-col a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .footer-col a:hover {
+      color: var(--green);
+    }
+
+    .copyright {
+      text-align: center;
+      color: #6b7d73;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    /* Mobile & Tablet Responsiveness */
+    @media (max-width: 900px) {
+      .logistics-showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .logistics-media {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .logistics-summary {
+        padding: 28px 22px;
+        text-align: center;
+        align-items: center;
+      }
+
+      .logistics-badge {
+        align-self: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 5%;
+      }
+
+      .brand img {
+        height: 38px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgba(8, 12, 10, 0.98);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 10px 0 18px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav a {
+        width: 100%;
+        text-align: center;
+        padding: 13px 20px;
+        font-size: 1rem;
+        border-bottom: 1px solid rgba(31, 46, 38, 0.5);
+      }
+
+      nav a:last-child {
+        border-bottom: none;
+      }
+
+      .hero {
+        padding: 60px 5% 55px;
+      }
+
+      section {
+        padding: 55px 5%;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#home" class="brand">
+      <img src="assets/logo.jpg" alt="Alejo Mobility Logo" />
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="navMenu">
+      <a href="#bikes">Bikes & Prices</a>
+      <a href="#pay-small-small">Pay Small Small</a>
+      <a href="#investment">Investment Plan</a>
+      <a href="#logistics">Logistics Setup</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <img src="assets/logo.jpg" alt="Alejo Mobility" class="hero-logo" />
+    <h1>THE FUTURE RIDES <span>ELECTRIC</span></h1>
+    <p>
+      Built for everyday riders, smart investors, and modern logistics businesses.
+      Buy outright, pay small small, invest for steady returns, or launch your full dispatch fleet today.
+    </p>
+    <div class="hero-buttons">
+      <a href="#bikes" class="btn btn-primary">View Bikes & Prices</a>
+      <a href="#logistics" class="btn btn-outline">Full Logistics Setup</a>
+    </div>
+  </section>
+
+  <!-- 1. Electric Bikes & Prices -->
+  <section id="bikes">
+    <div class="section-title">
+      <h2>Electric Bikes & <span>Prices</span></h2>
+    </div>
+
+    <div class="grid bikes-grid" id="bikesGrid">
+      <!-- First 3 visible bikes -->
+      <div class="card">
+        <img src="assets/commuter.jpg" alt="Spiro Ekon M1" class="bike-img" />
+        <h3>Spiro Ekon M1</h3>
+        <p>Workhorse electric commuter/boda built for up to 90 km/h top speed, 300 kg load capacity, and quick battery swaps.</p>
+        <div class="price">₦1,500,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20order%20Spiro%20Ekon%20M1." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Order Now</a>
+      </div>
+
+      <div class="card">
+        <img src="assets/GT25.jpg" alt="Yadea GT25" class="bike-img" />
+        <h3>Yadea GT25</h3>
+        <p>1200W hub motor scooter with 72V 23Ah graphene battery, up to 80–90 km range, ~50–54 km/h top speed, and Bluetooth app support.</p>
+        <div class="price">₦1,400,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20order%20Yadea%20GT25." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Order Now</a>
+      </div>
+
+      <div class="card">
+        <img src="assets/GT25pro.jpg" alt="Yadea GT25pro" class="bike-img" />
+        <h3>Yadea GT25pro</h3>
+        <p>Upgraded GT25 variant with 1200W motor, 72V 23Ah graphene battery, ~65–90 km range, 50 km/h top speed, and front disc/rear drum brakes.</p>
+        <div class="price">₦1,700,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20order%20Yadea%20GT25pro." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Order Now</a>
+      </div>
+
+      <!-- Extra bikes shown after clicking "View All Bikes" -->
+      <div class="card extra-bike">
+        <img src="assets/EPOC.jpg" alt="Yadea EPOC" class="bike-img" />
+        <h3>Yadea EPOC</h3>
+        <p>High-output electric scooter with 2000W rated motor (3200W peak), 72V 38Ah graphene battery, up to 90–100 km range, and 60 km/h top speed.</p>
+        <div class="price">₦2,000,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20order%20Yadea%20EPOC." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Order Now</a>
+      </div>
+
+      <div class="card extra-bike">
+        <img src="assets/COOLJOY.jpg" alt="Yadea COOLJOY" class="bike-img" />
+        <h3>Yadea COOLJOY</h3>
+        <p>Compact city e-scooter with 500W hub motor, 25 km/h max speed, 60V graphene battery option, NFC unlock, and front basket space.</p>
+        <div class="price">₦1,000,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20order%20Yadea%20COOLJOY." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Order Now</a>
+      </div>
+
+      <div class="card extra-bike">
+        <img src="assets/TEENA.jpg" alt="Yadea TEENA" class="bike-img" />
+        <h3>Yadea TEENA</h3>
+        <p>Lightweight short-trip e-bike with 350W motor, 48V 13Ah graphene battery, up to 30–40 km range, ~30–35 km/h top speed, and 15L basket.</p>
+        <div class="price">₦700,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20order%20Yadea%20TEENA." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Order Now</a>
+      </div>
+
+      <div class="card extra-bike">
+        <img src="assets/VELAX.jpg" alt="Yadea VELAX" class="bike-img" />
+        <h3>Yadea VELAX</h3>
+        <p>High-performance electric scooter with up to 60–80 km/h top speed depending on trim, strong range, CBS disc brakes, and smart app controls.</p>
+        <div class="price">₦3,100,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20order%20Yadea%20VELAX." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Order Now</a>
+      </div>
+
+      <div class="card extra-bike">
+        <img src="assets/YIS.jpg" alt="Yadea YIS" class="bike-img" />
+        <h3>Yadea YIS</h3>
+        <p>Utility-focused electric moped/scooter built for daily errands and delivery with 2000W hub motor, up to 72 km range, and rear rack support.</p>
+        <div class="price">₦2,500,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20order%20Yadea%20YIS." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Order Now</a>
+      </div>
+
+      <div class="card extra-bike">
+        <img src="assets/OVA.jpg" alt="Yadea OVA" class="bike-img" />
+        <h3>Yadea OVA</h3>
+        <p>Stylish urban scooter with 600W motor, ~40–42 km/h top speed, up to ~60–85 km range by battery pack, hydraulic shocks, and smart rider aids.</p>
+        <div class="price">₦1,500,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20order%20Yadea%20OVA." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Order Now</a>
+      </div>
+
+      <div class="card extra-bike">
+        <img src="assets/M6.jpg" alt="Yadea M6" class="bike-img" />
+        <h3>Yadea M6</h3>
+        <p>Retro-styled family/commuter scooter with 1200W hub motor, 45 km/h top speed, up to ~65–80 km range, and front disc/rear drum brakes.</p>
+        <div class="price">₦1,500,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20order%20Yadea%20M6." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Order Now</a>
+      </div>
+
+      <div class="card extra-bike">
+        <img src="assets/GBI8.jpg" alt="Yadea GBI8" class="bike-img" />
+        <h3>Yadea GBI8</h3>
+        <p>Entry-level electric bike with 500W motor, ~35 km/h top speed, up to ~50 km range, and 48V 23Ah graphene battery for light daily rides.</p>
+        <div class="price">₦1,000,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20order%20Yadea%20GBI8." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Order Now</a>
+      </div>
+    </div>
+
+    <div class="view-more-wrap">
+      <button type="button" class="btn btn-outline" id="toggleBikesBtn">View All Bikes (11)</button>
+    </div>
+  </section>
+
+  <!-- 2. Pay Small Small Option -->
+  <section id="pay-small-small" class="alt-bg">
+    <div class="section-title">
+      <h2>Pay <span>Small Small</span> Option</h2>
+      <p>Own an electric bike without paying everything at once. Ride and earn while completing your balance.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>1. Choose Your Bike</h3>
+        <p>Select any Alejo Mobility electric bike that fits your personal commute or dispatch business.</p>
+      </div>
+      <div class="card">
+        <h3>2. Initial Deposit</h3>
+        <p><strong>Initial Deposit:</strong> ₦300,000</p>
+        <p>Verify your details at our Head Office or Branch Office.</p>
+      </div>
+      <div class="card">
+        <h3>3. Daily Payment</h3>
+        <p><strong>Daily Payment:</strong> ₦6,000</p>
+        <p><strong>Duration:</strong> 18 months</p>
+      </div>
+    </div>
+
+    <!-- <div class="info-box">
+      <h4>Basic Requirements for Buyers</h4>
+      <p>• [e.g., Valid Government-Issued ID]</p>
+      <p>• [e.g., Guarantor details & verification]</p>
+      <p>• [e.g., Proof of address / Utility bill]</p>
+    </div> -->
+
+    <div style="text-align:center; margin-top: 35px;">
+      <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20apply%20for%20Pay%20Small%20Small." target="_blank" rel="noopener noreferrer" class="btn btn-outline">Apply via WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- 3. Investment Plan (Images + Invest Now) -->
+  <section id="investment">
+    <div class="section-title">
+      <h2>Investment <span>Plan</span></h2>
+    </div>
+
+    <div class="grid">
+      <div class="invest-card">
+        <img src="assets/invest-1.jpg" alt="Alejo Mobility Investment Option 1" class="invest-img" />
+        <div class="invest-action">
+          <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20invest%20in%20Investment%20Option%201." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; text-align:center;">Invest Now</a>
+        </div>
+      </div>
+
+      <div class="invest-card">
+        <img src="assets/invest-2.jpg" alt="Alejo Mobility Investment Option 2" class="invest-img" />
+        <div class="invest-action">
+          <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20invest%20in%20Investment%20Option%202." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; text-align:center;">Invest Now</a>
+        </div>
+      </div>
+
+      <div class="invest-card">
+        <img src="assets/invest-3.jpg" alt="Alejo Mobility Investment Option 3" class="invest-img" />
+        <div class="invest-action">
+          <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20want%20to%20invest%20in%20Investment%20Option%203." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; text-align:center;">Invest Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Full Logistics Company Setup (Restructured) -->
+  <section id="logistics" class="alt-bg">
+    <div class="section-title">
+      <h2>Full Setup for a <span>Logistics Company</span></h2>
+      <p>Everything you need to launch and run a delivery business—all in one complete package.</p>
+    </div>
+
+    <!-- Main Featured Showcase -->
+    <div class="logistics-showcase">
+      <div class="logistics-media">
+        <img src="assets/setup.jpg" alt="Alejo Mobility Full Logistics Setup Package" class="logistics-img" />
+      </div>
+      <div class="logistics-summary">
+        <span class="logistics-badge">Complete Turnkey Package</span>
+        <h3>Launch Your Delivery Fleet Ready to Earn</h3>
+        <p>
+          Skip the stress of sourcing bikes, boxes, papers, and software separately. Get a complete, ready-to-operate electric dispatch setup in one bundle.
+        </p>
+        <div class="logistics-price">All for ₦2,000,000</div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20would%20like%20a%20Full%20Logistics%20Setup%20quote." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; max-width:280px; text-align:center;">Request a Full Setup Quote</a>
+      </div>
+    </div>
+
+    <!-- What's Included Grid -->
+    <div class="grid">
+      <div class="card">
+        <h3>1. Electric Bike</h3>
+        <p>Durable, dispatch-ready electric bikes built to save daily fuel and maintenance costs.</p>
+      </div>
+      <div class="card">
+        <h3>2. Delivery Box</h3>
+        <p>Weatherproof, secure cargo box ready for parcels and food.</p>
+        <p style="margin-top:8px;"><strong>Sizes / Branding:</strong> [Insert box sizes & custom branding options]</p>
+      </div>
+      <div class="card">
+        <h3>3. Documentation</h3>
+        <p>Complete operational papers and registration support.</p>
+        <p style="margin-top:8px;"><strong>Includes:</strong> [Insert documents included]</p>
+      </div>
+      <div class="card">
+        <h3>4. Dispatch Software</h3>
+        <p>Tracking and management software to monitor deliveries and riders.</p>
+        <p style="margin-top:8px;"><strong>Features:</strong> [Insert software features]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Contact, Hours & Socials -->
+  <section id="contact">
+    <div class="section-title">
+      <h2>Contact & <span>Office Locations</span></h2>
+      <p>Visit either of our offices or message us directly for orders, inspections, and inquiries.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card office-card">
+        <h3>Head Office</h3>
+        <p>No. 12, Dele Bankole Street, Ikorodu</p>
+        <p><strong>Hours:</strong> Mon – Sun, 9:00 AM – 7:00 PM</p>
+        <p><strong>Phone:</strong> <a href="tel:07077524524">07077524524</a></p>
+      </div>
+
+      <div class="card office-card">
+        <h3>Branch Office</h3>
+        <p>No. 9, Banjoko Street, Imepe, Ijebu-Ode</p>
+        <p><strong>Hours:</strong> Mon – Sun, 9:00 AM – 7:00 PM</p>
+        <p><strong>Phone:</strong> <a href="tel:07077524524">07077524524</a></p>
+      </div>
+
+      <div class="card office-card">
+        <h3>Direct Sales & Socials</h3>
+        <p><strong>Handle:</strong> @Alejo_Mobility</p>
+        <p><strong>Email:</strong> <a class="contact-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=Alejoafrica@gmail.com" target="_blank" rel="noopener noreferrer">Alejoafrica@gmail.com</a></p>
+        <p><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/2347077524524" target="_blank" rel="noopener noreferrer">07077524524</a></p>
+        <div class="social-links">
+          <a href="https://www.tiktok.com/@Alejo_Mobility" target="_blank" rel="noopener noreferrer">TikTok (@Alejo_Mobility)</a>
+          <a href="https://www.instagram.com/Alejo_Mobility" target="_blank" rel="noopener noreferrer">Instagram (@Alejo_Mobility)</a>
+        </div>
+        <a href="https://wa.me/2347077524524?text=Hello%20Alejo%20Mobility%2C%20I%20have%20an%20inquiry." target="_blank" rel="noopener noreferrer" class="btn btn-primary card-btn">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img src="assets/logo.jpg" alt="Alejo Mobility Logo" class="footer-logo" />
+        <p>THE FUTURE RIDES ELECTRIC</p>
+        <p>Open Mon – Sun: 9:00 AM – 7:00 PM</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#bikes">Bikes & Prices</a>
+        <a href="#pay-small-small">Pay Small Small</a>
+        <a href="#investment">Investment Plan</a>
+        <a href="#logistics">Logistics Setup</a>
+      </div>
+      <div class="footer-col">
+        <h4>Offices & Socials</h4>
+        <p><strong>Head Office:</strong> No. 12, Dele Bankole Street, Ikorodu</p>
+        <p><strong>Branch Office:</strong> No. 9, Banjoko Street, Imepe, Ijebu-Ode</p>
+        <p><strong>Phone:</strong> 07077524524</p>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Alejoafrica@gmail.com" target="_blank" rel="noopener noreferrer">Email: Alejoafrica@gmail.com</a>
+        <a href="https://www.tiktok.com/@Alejo_Mobility" target="_blank" rel="noopener noreferrer">TikTok: @Alejo_Mobility</a>
+        <a href="https://www.instagram.com/Alejo_Mobility" target="_blank" rel="noopener noreferrer">Instagram: @Alejo_Mobility</a>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 Alejo Mobility. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Scripts for Mobile Navbar & View All Bikes Toggle -->
+  <script>
+    // Mobile Hamburger Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      menuToggle.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close menu when a nav link is clicked
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // View All Bikes / Show Less Toggle
+    const bikesGrid = document.getElementById('bikesGrid');
+    const toggleBikesBtn = document.getElementById('toggleBikesBtn');
+
+    toggleBikesBtn.addEventListener('click', () => {
+      const showingAll = bikesGrid.classList.toggle('show-all');
+      toggleBikesBtn.textContent = showingAll ? 'Show Less' : 'View All Bikes (11)';
+      if (!showingAll) {
+        document.getElementById('bikes').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  </script>
+
+</body>
+</html>
